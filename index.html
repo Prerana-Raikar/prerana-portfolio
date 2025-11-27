@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prerana Raikar — Portfolio</title>
+  <meta name="description" content="Prerana A Raikar — CS & Design student. Projects: CuraPath, Habba Event, Enermax, UI/UX designs."/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ----------------------
+       THEME / COLORS
+       ---------------------- */
+    :root{
+      --bg1: #06060F;
+      --bg2: #12031F;
+      --neon-purple: #8A2BE2;  /* main purple */
+      --neon-blue: #00C8FF;    /* accent blue */
+      --glass: rgba(255,255,255,0.06);
+      --glass-strong: rgba(255,255,255,0.10);
+      --glow: rgba(138,43,226,0.25);
+      --muted: #d9c2ff;
+      --radius: 14px;
+      --max-width: 1150px;
+      --ease: cubic-bezier(.2,.9,.2,1);
+    }
+
+    /* ----------------------
+       BASE
+       ---------------------- */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body{
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #f3eaff;
+      min-height:100vh;
+      background: linear-gradient(120deg,var(--bg1),var(--bg2));
+      overflow-x:hidden;
+    }
+    a { color: var(--neon-blue); text-decoration: none; }
+    .wrap { max-width: var(--max-width); margin: 0 auto; padding: 20px; position: relative; z-index: 4; }
+
+    /* ----------------------
+       ANIMATED BACKGROUND BLOBS + GRADIENT
+       ---------------------- */
+    .bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+      background: radial-gradient(800px 400px at 10% 10%, rgba(138,43,226,0.06), transparent 8%),
+                  radial-gradient(800px 400px at 90% 90%, rgba(0,200,255,0.03), transparent 8%);
+    }
+
+    .blob {
+      position: absolute;
+      filter: blur(60px);
+      opacity: 0.85;
+      mix-blend-mode: screen;
+      transform: translate3d(0,0,0);
+    }
+    .blob.p1{ width:520px; height:520px; left:-8%; top:-6%; background: linear-gradient(135deg,var(--neon-purple), rgba(0,200,255,0.15)); animation: float1 10s ease-in-out infinite; }
+    .blob.p2{ width:420px; height:420px; right:-6%; bottom:-10%; background: linear-gradient(135deg, rgba(0,200,255,0.9), rgba(138,43,226,0.15)); animation: float2 12s ease-in-out infinite; }
+    .blob.p3{ width:260px; height:260px; left:25%; bottom:5%; background: linear-gradient(135deg, rgba(138,43,226,0.9), rgba(0,200,255,0.12)); animation: float3 14s ease-in-out infinite; }
+
+    @keyframes float1 { 0%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-30px) rotate(6deg)} 100%{transform:translateY(0) rotate(0)} }
+    @keyframes float2 { 0%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-45px) rotate(-6deg)} 100%{transform:translateY(0) rotate(0)} }
+    @keyframes float3 { 0%{transform:translateY(0)} 50%{transform:translateY(-18px)} 100%{transform:translateY(0)} }
+
+    /* subtle moving gradient overlay */
+    .gradient-overlay{
+      position:fixed; inset:0; z-index:1; pointer-events:none;
+      background: linear-gradient(90deg, rgba(138,43,226,0.03), rgba(0,200,255,0.02), rgba(138,43,226,0.025));
+      animation: slowShift 18s linear infinite;
+      mix-blend-mode: overlay;
+      opacity:0.9;
+    }
+    @keyframes slowShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+    /* ----------------------
+       NAV
+       ---------------------- */
+    nav{
+      position:fixed; top:16px; left:50%; transform:translateX(-50%); width:calc(100% - 40px); max-width: var(--max-width);
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      padding:12px 18px; border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.04); backdrop-filter: blur(10px);
+      z-index:6; box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+      transform-origin:center top;
+      animation: navIn .6s var(--ease) both;
+    }
+    @keyframes navIn { from{ transform: translate(-50%, -20px); opacity:0 } to{ transform: translate(-50%,0); opacity:1 } }
+
+    .brand { display:flex; gap:12px; align-items:center; }
+    .logo{ width:44px; height:44px; border-radius:10px;
+      display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;
+      background: linear-gradient(135deg,var(--neon-purple),var(--neon-blue));
+      box-shadow: 0 8px 28px rgba(138,43,226,0.18);
+    }
+    .nav-links{ display:flex; gap:14px; align-items:center; }
+    .nav-links a{ color: rgba(230,220,255,0.95); font-weight:600; font-size:14px; opacity:0.95; transition: color .18s; }
+    .nav-links a:hover{ color: var(--neon-blue); text-shadow: 0 6px 22px rgba(0,200,255,0.06); }
+
+    .menu-btn{ display:none; background:none; border:0; color:#fff; font-size:20px; }
+    @media (max-width:880px){
+      .nav-links{ display:none; } .menu-btn{ display:block; }
+    }
+
+    /* ----------------------
+       HERO
+       ---------------------- */
+    main{ position:relative; z-index:4; }
+    .hero{ padding-top:120px; padding-bottom:48px; }
+    .hero-grid{ display:grid; grid-template-columns: 1fr 360px; gap:34px; align-items:center; }
+    @media (max-width:980px){ .hero-grid{ grid-template-columns:1fr } }
+
+    h1{ font-size:44px; margin:0; color: var(--neon-purple); letter-spacing:0.2px; text-shadow: 0 10px 40px rgba(138,43,226,0.08); transform-origin:left; }
+    h2{ font-size:20px; margin:8px 0 0 0; color: #e7dfff; font-weight:600; opacity:0.98 }
+    .lead { color:var(--muted); margin-top:12px; max-width: 72%; line-height:1.5; }
+
+    .cta-row{ margin-top:18px; display:flex; gap:12px; flex-wrap:wrap; }
+
+    .btn{
+      padding:10px 18px; border-radius:10px; font-weight:700; cursor:pointer;
+      border:2px solid var(--neon-blue); color:var(--neon-blue); background:transparent;
+      transition: all .22s var(--ease);
+      box-shadow: 0 8px 30px rgba(0,200,255,0.03);
+    }
+    .btn:hover{ background: linear-gradient(90deg, rgba(0,200,255,0.06), rgba(138,43,226,0.06)); color:#06060F; transform: translateY(-4px); }
+
+    .btn.alt{ border-color: var(--neon-purple); color:var(--neon-purple); }
+    .btn.alt:hover{ background: linear-gradient(90deg, rgba(138,43,226,0.06), rgba(0,200,255,0.04)); color:#06060F; }
+
+    /* ----------------------
+       PROFILE CARD
+       ---------------------- */
+    .profile-card.glass{ display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center; padding:22px; }
+    .avatar{
+      width:128px; height:128px; border-radius:18px; display:flex; align-items:center; justify-content:center; font-size:36px; font-weight:900;
+      background: linear-gradient(135deg,var(--neon-purple),var(--neon-blue));
+      box-shadow: 0 18px 50px rgba(138,43,226,0.12);
+      transform: translateY(0);
+      transition: transform .6s var(--ease);
+    }
+    .profile-card:hover .avatar{ transform: translateY(-8px) rotate(-6deg); }
+
+    /* ----------------------
+       GRID / PROJECT CARDS
+       ---------------------- */
+    .grid{ margin-top:20px; display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; align-items:stretch; }
+    @media (max-width:1000px){ .grid{ grid-template-columns: repeat(2,1fr); } }
+    @media (max-width:700px){ .grid{ grid-template-columns: 1fr; } }
+
+    .project{
+      padding:18px; border-radius:14px; position:relative; overflow:hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(138,43,226,0.08);
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+      transform: translateY(0);
+      cursor: pointer;
+      will-change: transform;
+    }
+    .project::after{
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background: linear-gradient(90deg, rgba(138,43,226,0.02), rgba(0,200,255,0.02));
+      mix-blend-mode: overlay;
+    }
+    .project:hover{
+      transform: translateY(-12px) scale(1.01);
+      box-shadow: 0 26px 60px rgba(2,6,23,0.6), 0 0 40px rgba(0,200,255,0.06);
+      border-color: rgba(138,43,226,0.22);
+    }
+    .project h4{ margin:0 0 8px 0; color: var(--neon-blue); }
+    .project p{ margin:0; color: var(--muted); font-size:14px; line-height:1.4; }
+
+    /* card accent line */
+    .project .accent {
+      height:4px; width:56px; border-radius:6px; margin-top:12px;
+      background: linear-gradient(90deg,var(--neon-purple),var(--neon-blue));
+      box-shadow: 0 8px 24px rgba(138,43,226,0.08);
+    }
+
+    /* ----------------------
+       SECTIONS / LAYOUT
+       ---------------------- */
+    section{ padding:46px 0; opacity:0; transform: translateY(18px); transition: all .7s var(--ease); }
+    section.inview { opacity:1; transform: translateY(0); }
+
+    .two-col{ display:grid; grid-template-columns: 1fr 1fr; gap:18px; align-items:start; }
+    @media (max-width:900px){ .two-col{ grid-template-columns:1fr; } }
+
+    footer{ padding:26px 0; text-align:center; color:var(--muted); border-top:1px dashed rgba(255,255,255,0.03); margin-top:36px; }
+
+    /* ----------------------
+       SMALL UI / EXTRA
+       ---------------------- */
+    .tag{ display:inline-block; padding:6px 10px; border-radius:999px; font-weight:700; color:var(--neon-blue); background: rgba(0,200,255,0.03); border:1px solid rgba(0,200,255,0.06); }
+
+    /* focus ring for accessibility */
+    a:focus, button:focus, .project:focus { outline: 3px solid rgba(138,43,226,0.14); outline-offset:4px; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Animated background elements -->
+  <div class="bg" aria-hidden="true">
+    <div class="blob p1"></div>
+    <div class="blob p2"></div>
+    <div class="blob p3"></div>
+  </div>
+  <div class="gradient-overlay" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <nav class="wrap" role="navigation" aria-label="Main navigation">
+    <div class="brand">
+      <div class="logo">PR</div>
+      <div>
+        <div style="font-weight:700">Prerana A Raikar</div>
+        <div style="font-size:13px;color:var(--muted)">CS & Design Student</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="nav-links" role="menubar">
+        <a href="#home" role="menuitem">Home</a>
+        <a href="#projects" role="menuitem">Projects</a>
+        <a href="#skills" role="menuitem">Skills</a>
+        <a href="#education" role="menuitem">Education</a>
+        <a href="#contact" role="menuitem">Contact</a>
+      </div>
+
+      <button class="menu-btn" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMobile()">☰</button>
+    </div>
+  </nav>
+
+  <!-- mobile menu (hidden) -->
+  <div id="mobileMenu" class="mobile-menu wrap" style="display:none;">
+    <a href="#home" onclick="toggleMobile()">Home</a>
+    <a href="#projects" onclick="toggleMobile()">Projects</a>
+    <a href="#skills" onclick="toggleMobile()">Skills</a>
+    <a href="#education" onclick="toggleMobile()">Education</a>
+    <a href="#contact" onclick="toggleMobile()">Contact</a>
+  </div>
+
+  <main class="wrap" id="home" role="main">
+
+    <!-- HERO -->
+    <section class="hero" id="homeSection">
+      <div class="hero-grid">
+        <div>
+          <h1>Hi, I'm <span style="color:var(--neon-purple)">Prerana</span> 👋</h1>
+          <h2>Computer Science & Design student building futuristic, user-first solutions</h2>
+          <p class="lead">I create AI tools, event platforms, business websites, and neon-themed UI/UX designs. Hover cards, floating blobs and smooth scroll give the site a modern, premium feel.</p>
+
+          <div class="cta-row" style="margin-top:18px">
+            <a class="btn" href="#projects">View Projects</a>
+            <a class="btn alt" href="#contact">Contact Me</a>
+          </div>
+        </div>
+
+        <aside class="profile-card glass" aria-label="Profile card">
+          <div class="avatar" role="img" aria-label="Prerana avatar">PR</div>
+          <div style="font-weight:700">Prerana A Raikar</div>
+          <div style="color:var(--muted)">Sagar, Shimoga • CS • UI/UX • ML</div>
+          <div style="margin-top:10px"><span class="tag">Student • Designer • Developer</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h3 style="color:var(--neon-purple);margin:0 0 6px 0">Projects</h3>
+      <div class="small" style="color:var(--muted)">Click any card to open the live site / GitHub / Figma.</div>
+
+      <div class="grid" role="list" aria-label="Project list">
+
+        <!-- CURAPATH (temporary link; search REPLACE_CURAPATH_LINK_HERE to change later) -->
+        <!-- When you upload CuraPath to your own GitHub, replace this href with your repo -->
+        <a class="project" href="https://github.com/thoofik/CuraPath-2" target="_blank" rel="noopener noreferrer" role="listitem">
+          <h4>CuraPath — AI Treatment Planner</h4>
+          <p class="small">AI-driven personalized treatment plans — currently linked to teammate's repo. Replace with your repo when ready.</p>
+          <div class="accent" style="margin-top:auto"></div>
+        </a>
+
+        <a class="project" href="https://habbaevents.vercel.app/" target="_blank" rel="noopener noreferrer" role="listitem">
+          <h4>Habba Event Platform</h4>
+          <p class="small">Event discovery, ticketing & analytics — live site.</p>
+          <div class="accent" style="margin-top:auto"></div>
+        </a>
+
+        <a class="project" href="https://euphonious-phoenix-ad1448.netlify.app/" target="_blank" rel="noopener noreferrer" role="listitem">
+          <h4>Enermax Solutions (Freelance)</h4>
+          <p class="small">Business website with responsive UI.</p>
+          <div class="accent" style="margin-top:auto"></div>
+        </a>
+
+        <a class="project" href="https://www.figma.com/design/X0BqFJLGlWdQ6WnEeR3AvU/My-Task-FinWise-?node-id=0-1" target="_blank" rel="noopener noreferrer" role="listitem">
+          <h4>FinWise — UI/UX</h4>
+          <p class="small">Design screens and flows (Figma).</p>
+          <div class="accent" style="margin-top:auto"></div>
+        </a>
+
+        <a class="project" href="https://www.figma.com/design/uIApRH2s0mk0UMT8W9zPgm/Porsche?node-id=0-1" target="_blank" rel="noopener noreferrer" role="listitem">
+          <h4>Porsche — UI Concept</h4>
+          <p class="small">Concept screens for automotive UI (Figma).</p>
+          <div class="accent" style="margin-top:auto"></div>
+        </a>
+
+        <a class="project" href="https://www.figma.com/design/1X11veTwE6o2TAeJ65jJbJ/Gravys?node-id=2-12" target="_blank" rel="noopener noreferrer" role="listitem">
+          <h4>Gravys — UI/UX</h4>
+          <p class="small">Interface layouts & design system (Figma).</p>
+          <div class="accent" style="margin-top:auto"></div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+  <h3 style="color:var(--neon-purple);margin:0 0 6px 0">Skills</h3>
+  <p class="small" style="color:var(--muted)">Technical + Design + Soft Skills</p>
+
+  <div class="grid" style="margin-top:16px">
+
+    <div class="project">
+      <h4 style="color:var(--neon-blue)">Technical Skills</h4>
+      <p class="small">Java, OOP, C, HTML, CSS, JavaScript, React, Node.js, Express.js, MongoDB, Python, Machine Learning</p>
+      <div class="accent"></div>
+    </div>
+
+    <div class="project">
+      <h4 style="color:var(--neon-blue)">Design & UI/UX</h4>
+      <p class="small">Wireframing, Prototyping, Figma, Responsive UI, Color Theory, Design Systems, Typography</p>
+      <div class="accent"></div>
+    </div>
+
+    <div class="project">
+      <h4 style="color:var(--neon-blue)">Soft Skills</h4>
+      <p class="small">Communication, Problem Solving, Time Management, Leadership, Creativity, Teamwork</p>
+      <div class="accent"></div>
+    </div>
+
+  </div>
+
+  <!-- SECOND ROW -->
+  <div class="grid" style="margin-top:20px">
+
+    <div class="project">
+      <h4 style="color:var(--neon-blue)">Tools Used</h4>
+      <p class="small">VS Code, GitHub, Figma, Canva, Postman, Firebase, Netlify, Vercel</p>
+      <div class="accent"></div>
+    </div>
+
+    <div class="project">
+      <h4 style="color:var(--neon-blue)">Domain Knowledge</h4>
+      <p class="small">AI/ML Basics, Event Management System, Business Websites, UX Research, System Design</p>
+      <div class="accent"></div>
+    </div>
+
+    <div class="project">
+      <h4 style="color:var(--neon-blue)">Certifications</h4>
+      <p class="small">Java Programming, Cybersecurity Basics, UI/UX Essentials, Python Foundations</p>
+      <div class="accent"></div>
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- EDUCATION -->
+    <section id="education">
+  <h3 style="color:var(--neon-purple); margin:0 0 6px 0;">Education</h3>
+  <p class="small" style="color:var(--muted)">Academic Qualifications</p>
+
+  <div class="grid" style="margin-top:16px">
+
+    <div class="project">
+      <h4 style="color:var(--neon-blue)">SSLC</h4>
+      <p class="small">H Shivalingappa High School</p>
+      <p class="small">Percentage: <strong>79.04%</strong></p>
+      <p class="small">Year: 2019</p>
+      <div class="accent" style="margin-top:auto"></div>
+    </div>
+
+    <div class="project">
+      <h4 style="color:var(--neon-blue)">PUC</h4>
+      <p class="small">Government PU College, Sagar</p>
+      <p class="small">Percentage: <strong>68.83%</strong></p>
+      <p class="small">Year: 2022</p>
+      <div class="accent" style="margin-top:auto"></div>
+    </div>
+
+    <div class="project">
+      <h4 style="color:var(--neon-blue)">B.E — CS & Design</h4>
+      <p class="small">PESITM Shimoga</p>
+      <p class="small">CGPA: <strong>8.32</strong></p>
+      <p class="small">2023 — Present</p>
+      <div class="accent" style="margin-top:auto"></div>
+    </div>
+
+  </div>
+</section>
+
+
+
+    <!-- CONTACT -->
+    <section id="contact" style="text-align:center;">
+  <h3 style="color:var(--neon-purple); margin:0 0 6px 0;">Contact</h3>
+  <p class="small" style="color:var(--muted)">Get in touch</p>
+
+  <div style="display:flex; justify-content:center; margin-top:16px;">
+    <div class="project" style="max-width:360px; width:100%;">
+
+      <h4 style="color:var(--neon-blue); margin-bottom:10px;">Let's Connect</h4>
+
+      <p class="small" style="margin:6px 0;">
+        <strong>Email:</strong><br>
+        <a href="mailto:preranaraikar8@gmail.com"
+           style="font-weight:600; color:var(--neon-blue);">
+          preranaraikar8@gmail.com
+        </a>
+      </p>
+
+      <p class="small" style="margin:6px 0;">
+        <strong>LinkedIn:</strong><br>
+        <a href="https://www.linkedin.com/in/prerana-raikar-5a2bba361"
+           target="_blank"
+           style="font-weight:600; color:var(--neon-blue);">
+          View Profile
+        </a>
+      </p>
+
+      <div class="accent" style="margin-top:14px;"></div>
+    </div>
+  </div>
+</section>
+
+
+
+    <footer>
+      © <span id="year"></span> Prerana A Raikar 🤍
+    </footer>
+
+  </main>
+
+  <script>
+    /* ----------------------
+       MOBILE MENU TOGGLE
+       ---------------------- */
+    function toggleMobile(){
+      const m = document.getElementById('mobileMenu');
+      const btn = document.querySelector('.menu-btn');
+      if (!m) return;
+      if (m.style.display === 'block') { m.style.display = 'none'; btn.setAttribute('aria-expanded','false'); }
+      else { m.style.display = 'block'; btn.setAttribute('aria-expanded','true'); }
+    }
+
+    /* ----------------------
+       SCROLL REVEAL (IntersectionObserver)
+       ---------------------- */
+    const sections = document.querySelectorAll('section');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('inview'); }
+      });
+    }, { threshold: 0.12 });
+    sections.forEach(s => obs.observe(s));
+
+    /* ----------------------
+       MOUSE PARALLAX (subtle) for blobs & avatar movement
+       ---------------------- */
+    const bgBlob1 = document.querySelector('.blob.p1');
+    const bgBlob2 = document.querySelector('.blob.p2');
+    const heroAvatar = document.querySelector('.avatar');
+
+    window.addEventListener('mousemove', (ev) => {
+      const x = (ev.clientX / window.innerWidth - 0.5) * 2; // -1..1
+      const y = (ev.clientY / window.innerHeight - 0.5) * 2;
+      if(bgBlob1) bgBlob1.style.transform = `translate3d(${x * 18}px, ${-y * 14}px, 0)`;
+      if(bgBlob2) bgBlob2.style.transform = `translate3d(${x * -22}px, ${y * -12}px, 0)`;
+      if(heroAvatar) heroAvatar.style.transform = `translate3d(${x * 6}px, ${-y * 6}px, 0) rotate(${x * 4}deg)`;
+    });
+
+    /* ----------------------
+       PROJECT CARD KEYBOARD ACCESSIBILITY
+       ---------------------- */
+    document.querySelectorAll('.project').forEach(p => {
+      p.setAttribute('tabindex','0');
+      p.addEventListener('keypress', e => {
+        if (e.key === 'Enter') {
+          const href = p.getAttribute('href');
+          if (href) window.open(href, '_blank', 'noopener');
+        }
+      });
+    });
+
+    /* ----------------------
+       SET YEAR
+       ---------------------- */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ----------------------
+       TINY: reduce motion if user prefers reduced motion
+       ---------------------- */
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      document.querySelectorAll('.blob').forEach(b => b.style.animation = 'none');
+      document.querySelectorAll('section').forEach(s => s.style.transition = 'none');
+      window.removeEventListener('mousemove', ()=>{});
+    }
+
+  </script>
+</body>
+</html>
